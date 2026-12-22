@@ -38,3 +38,7 @@ knowsAbout = [
 
 [minify]
 minifyOutput = true
+
+# без этого minify удалит пометку email_off из home.html
+[minify.tdewolff.html]
+keepComments = true

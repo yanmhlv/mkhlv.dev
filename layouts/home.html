@@ -45,7 +45,8 @@
       <span class="term__prompt">$</span> echo $EMAIL
     </p>
     <p class="term__contact">
-      <a class="term__link" href="mailto:{{ . }}">{{ . }}</a>
+      {{- /* Cloudflare иначе подменяет адрес на [email protected] до запуска JS */ -}}
+      {{ "<!--email_off-->" | safeHTML }}<a class="term__link" href="mailto:{{ . }}">{{ . }}</a>{{ "<!--/email_off-->" | safeHTML }}
     </p>
     {{ end }}
 
