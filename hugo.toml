@@ -36,6 +36,9 @@ knowsAbout = [
   "Product engineering",
 ]
 
+[build.cleanDestinationDir]
+enable = true
+
 [minify]
 minifyOutput = true
 
