@@ -1,13 +1,16 @@
 <!doctype html>
+{{ $title := printf "%s — %s" site.Params.name site.Params.role }}
+{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+{{ $description := .Description | default site.Params.description }}
 <html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>{{ if .IsHome }}{{ site.Params.name }} — {{ site.Params.role }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ site.Params.description }}">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
   <meta name="author" content="{{ site.Params.name }}">
-  {{ if not .IsHome }}<meta name="robots" content="noindex">{{ end }}
+  {{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
   <meta name="theme-color" content="#f2f1ed" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c2128" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{{ .Permalink }}">
@@ -16,16 +19,16 @@
   <meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
-  <meta property="og:title" content="{{ site.Params.name }} — {{ site.Params.role }}">
-  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ $card.Permalink }}">
   <meta property="og:image:width" content="{{ $card.Width }}">
   <meta property="og:image:height" content="{{ $card.Height }}">
   <meta property="og:image:alt" content="{{ site.Params.name }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ site.Params.name }} — {{ site.Params.role }}">
-  <meta name="twitter:description" content="{{ site.Params.description }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
   <meta name="twitter:image" content="{{ $card.Permalink }}">
   <meta name="twitter:image:alt" content="{{ site.Params.name }}">
   <link rel="preload" href="{{ "fonts/jetbrains-mono.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
