@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $wasm := resources.Get "wasm/games.wasm" }}
+{{ if not $wasm }}{{ errorf "assets/wasm/games.wasm is missing: run games/build.sh" }}{{ end }}
+{{ $wasm = $wasm | fingerprint }}
+{{ $js := resources.Get "js/games.js" | minify | fingerprint }}
+<article class="term" aria-labelledby="game-name">
+  <div class="term__chrome" aria-hidden="true">
+    <span class="term__dots">
+      <span class="term__dot term__dot--r"></span>
+      <span class="term__dot term__dot--y"></span>
+      <span class="term__dot term__dot--g"></span>
+    </span>
+    <span class="term__title">ian@mkhlv:~/games</span>
+  </div>
+
+  <div class="term__body">
+    <h1 id="game-name" class="term__cmd"><span class="term__prompt" aria-hidden="true">$</span> <span aria-hidden="true">./</span>{{ .Title }}</h1>
+
+    <div class="game" data-game="{{ .Title }}" data-wasm="{{ $wasm.RelPermalink }}">
+      <dl class="game__hud">
+        {{ range .Params.hud }}
+        <div><dt>{{ . }}</dt><dd>0</dd></div>
+        {{ end }}
+      </dl>
+      <div class="game__screen">
+        <canvas class="game__canvas" width="288" height="176" role="img" aria-label="{{ .Description }}"></canvas>
+        <button class="game__cover" type="button" disabled aria-live="polite">loading…</button>
+      </div>
+      <div class="game__pad">
+        <div class="game__arrows">
+          <button type="button" data-button="Up" aria-label="up">↑</button>
+          <button type="button" data-button="Left" aria-label="left">←</button>
+          <button type="button" data-button="Down" aria-label="down">↓</button>
+          <button type="button" data-button="Right" aria-label="right">→</button>
+        </div>
+        <div class="game__actions">
+          <button type="button" data-button="B">{{ .Params.touch.b }}</button>
+          <button type="button" data-button="A">{{ .Params.touch.a }}</button>
+        </div>
+      </div>
+      <noscript><p>The game needs JavaScript and WebAssembly.</p></noscript>
+    </div>
+
+    <p class="term__cmd" aria-hidden="true"><span class="term__prompt">$</span> cat README</p>
+    <div class="term__bio">
+      <p class="game__about">{{ .Description }}</p>
+      <ul class="game__keys">
+        {{ range .Params.keys }}
+        <li><kbd>{{ index . 0 }}</kbd> {{ index . 1 }}</li>
+        {{ end }}
+        <li><kbd>p</kbd> pause</li>
+      </ul>
+    </div>
+
+    <p class="term__cmd"><span class="term__prompt" aria-hidden="true">$</span> <a class="term__link" href="{{ "/" | relURL }}">cd ~</a></p>
+  </div>
+</article>
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}
