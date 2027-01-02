@@ -62,6 +62,18 @@
     </p>
     {{ end }}
 
+    {{ with site.GetPage "/games" }}
+    <p class="term__cmd" aria-hidden="true">
+      <span class="term__prompt">$</span> ls games/
+    </p>
+    <p class="term__contact">
+      {{ range $i, $game := .RegularPages }}
+      {{- if $i }} {{ end -}}
+      <a class="term__link" href="{{ $game.RelPermalink }}">{{ $game.Title }}</a>
+      {{- end }}
+    </p>
+    {{ end }}
+
     <p class="term__cmd" aria-hidden="true">
       <span class="term__prompt">$</span> <span class="term__caret"></span>
     </p>
